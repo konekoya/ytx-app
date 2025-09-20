@@ -1,0 +1,22 @@
+[tool]
+name = "ytx-backend"
+version = "0.1.0"
+description = "A FastAPI backend application for YTX."
+authors = ["Your Name <youremail@example.com>"]
+license = "MIT"
+
+[build-system]
+requires = ["poetry-core>=1.0.0"]
+build-backend = "poetry.core.masonry.api"
+
+[tool.poetry.dependencies]
+python = "^3.11"
+fastapi = "^0.95.0"
+uvicorn = "^0.22.0"
+
+[tool.poetry.dev-dependencies]
+pytest = "^7.0"
+pytest-asyncio = "^0.18.0"
+
+[tool.poetry.scripts]
+start = "uvicorn src.app.main:app --host 0.0.0.0 --port 8000 --reload"
