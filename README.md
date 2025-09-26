@@ -12,8 +12,8 @@ YTX API is a FastAPI-powered backend paired with a Vue-based UI for extracting i
 
 - **Frontend**: Vue 3 + Vite SPA served behind the API origin or via static hosting. Communicates with the backend through a JSON API.
 - **Backend**: FastAPI application exposing REST endpoints for submission, status polling, and result retrieval. Uses Pydantic models for validation and SQLAlchemy for persistence.
-- **Processing Layer**: Background worker (Celery or RQ) that executes download/parsing tasks, invokes third-party libraries (e.g., `yt-dlp`, `whisper`, `langchain`), and stores outputs.
-- **Storage**: PostgreSQL for structured data. Object storage (S3-compatible) for larger artefacts if needed.
+- **Processing Layer**: FastAPI BackgroundTasks for MVP; migrate to background worker (Celery or RQ) that executes download/parsing tasks, invokes third-party libraries (e.g., `yt-dlp`, `whisper`, `langchain`), and stores outputs.
+- **Storage**: SQLite for MVP development; migrate to PostgreSQL for production. Object storage (S3-compatible) for larger artefacts if needed.
 - **Auth**: Start with API-key or token-based auth; revisit OAuth or JWT once multi-user support is required.
 
 ## Key User Flows
@@ -25,10 +25,12 @@ YTX API is a FastAPI-powered backend paired with a Vue-based UI for extracting i
 
 ## Feature Roadmap
 
-- **MVP**
-  - Endpoint to submit a YouTube URL plus minimal options.
-  - Background job that downloads the video transcript (or generates via Whisper) and returns raw text.
-  - Simple Vue form that shows submission state and displays transcript on completion.
+- **MVP** (Current Implementation)
+  - ✅ Endpoint to submit a YouTube URL plus minimal options.
+  - ✅ SQLite database with job tracking and status management.
+  - ✅ Background job that downloads videos using yt-dlp.
+  - 🚧 Simple Vue form that shows submission state and displays results on completion.
+  - 🚧 Transcript extraction (Whisper integration) and text processing.
 - **Phase 2**
   - Summaries, timestamps, and keyword extraction.
   - Downloadable formatted outputs (Markdown, JSON).
@@ -45,10 +47,12 @@ YTX API is a FastAPI-powered backend paired with a Vue-based UI for extracting i
   - Create Vue 3 project (Vite) with TypeScript strict mode.
   - Configure Docker Compose for local dev spanning API, worker, and Postgres.
 - **Backend Development**
-  - Define Pydantic models and FastAPI routers for job submission and status retrieval.
-  - Integrate Celery/RQ with Redis for job queueing; wire up worker entrypoints.
-  - Implement processing pipeline using `yt-dlp` (download) and `openai-whisper` or `faster-whisper` (transcripts).
-  - Persist job state/results in PostgreSQL via SQLAlchemy + Alembic migrations.
+  - ✅ Define Pydantic models and FastAPI routers for job submission and status retrieval.
+  - ✅ SQLite database setup with SQLAlchemy models for job tracking.
+  - ✅ FastAPI BackgroundTasks for video processing (MVP implementation).
+  - ✅ Basic processing pipeline using `yt-dlp` for video downloads.
+  - 🚧 Integrate `openai-whisper` or `faster-whisper` for transcript extraction.
+  - 🔮 Future: Migrate to Celery/RQ with Redis for job queueing in production.
 - **Frontend Development**
   - Build form for URL submission with client-side validation.
   - Implement status polling with composables and state management (Pinia).
@@ -68,8 +72,8 @@ YTX API is a FastAPI-powered backend paired with a Vue-based UI for extracting i
 
 - Python 3.11+
 - Node.js 20+
-- Redis (queue) and PostgreSQL 15 for local development via Docker Compose.
-- Recommended tooling: `poetry` or `uv` for Python deps, `pnpm` for frontend, `ruff` + `black` + `isort` for lint/format.
+- SQLite (included with Python) for local development; Redis and PostgreSQL for production via Docker Compose.
+- Recommended tooling: `pip` for Python deps (or `poetry`/`uv`), `pnpm` for frontend, `ruff` + `black` + `isort` for lint/format.
 
 ## Deployment Considerations
 

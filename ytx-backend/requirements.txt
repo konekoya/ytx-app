@@ -1,2 +1,5 @@
-fastapi
-uvicorn
+yt-dlp==2025.9.23
+fastapi==0.116.2
+uvicorn==0.36.0
+sqlalchemy==2.0.21
+alembic==1.12.0
